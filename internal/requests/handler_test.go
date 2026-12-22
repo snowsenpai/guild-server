@@ -34,4 +34,10 @@ func TestListShowsPostedRequests(t *testing.T) {
 	if len(board[0].ProofCriteria) < 2 {
 		t.Fatalf("got %d proof criteria, want at least 2", len(board[0].ProofCriteria))
 	}
+	if rec.Code != http.StatusOK {
+		t.Errorf("got status %d, want %d", rec.Code, http.StatusOK)
+	}
+	if rec.Header().Get("Content-Type") != "application/json" {
+		t.Errorf("got Content-Type %q, want %q", rec.Header().Get("Content-Type"), "application/json")
+	}
 }

@@ -25,8 +25,8 @@ func ListRequests(w http.ResponseWriter, r *http.Request) {
 		},
 	}
 
-	w.WriteHeader(200)
 	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
 
 	json.NewEncoder(w).Encode(board)
 }
